@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{IDEA}}</title>
+<style>
+:root{--page:#FFF4EC;--card:#fff;--ink:#231A2E;--soft:#5E5469;--line:#E6DCEC;--bar:#B8326B;--link:#B8326B;--accent:#1F7A6B}
+@media (prefers-color-scheme:dark){:root{--page:#17111F;--card:#231A2E;--ink:#FFF4EC;--soft:#C9B8D6;--line:#4A3D59;--bar:#F58AB4;--link:#F58AB4;--accent:#6FD3C0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 56px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:36px;margin-bottom:18px}
+h1{font-size:19px;font-weight:600;margin:0 0 28px;color:var(--soft)}
+h2{font-size:27px;line-height:1.25;margin:0 0 20px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--link);text-underline-offset:3px}
+.verdict{font-size:clamp(42px,8vw,76px);line-height:1.02;font-weight:750;letter-spacing:-.025em;margin:0 0 20px}
+.hero{background:#231A2E;color:#FFF4EC;border-color:#4A3D59}
+.hero h1,.hero .soft{color:#C9B8D6}
+.hero .verdict{color:#F58AB4}
+.lead{font-size:21px;line-height:1.45}
+.soft{color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card p{font-size:15.5px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(120px,230px) 1fr;gap:16px;align-items:center;padding:9px 0}
+.track{display:flex;align-items:center;gap:10px;border-left:1px solid var(--soft);height:26px}
+.bar{height:20px;background:var(--bar);border-radius:0 4px 4px 0;min-width:3px}
+.scroll{overflow-x:auto;margin-top:24px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--line)}
+th{color:var(--soft);font-weight:600;border-top:0}
+.pitch{font-size:clamp(23px,3.6vw,33px);line-height:1.28;font-weight:600;max-width:26ch;margin-bottom:24px;color:var(--accent)}
+li{margin-bottom:10px;max-width:66ch}
+ul,ol{padding-left:22px;margin:0}
+@media (max-width:600px){section{padding:24px 18px}.row{grid-template-columns:1fr;gap:4px}}
+@media print{.card,.row,tr,li,.hero{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+
+<!-- 1. Verdict -->
+<section class="hero">
+  <h1>{{IDEA}}</h1>
+  <p class="verdict">{{VERDICT}}</p>
+  <p class="lead">{{MAIN_REASON}}</p>
+  <p class="soft">{{CONFIDENCE_AND_WHY}}</p>
+</section>
+
+<!-- 2. Competitors. One card for each, three to five -->
+<section>
+  <h2>{{COMPETITORS_TITLE}}</h2>
+  <div class="grid">
+    <!-- repeat -->
+    <div class="card">
+      <h3><a href="{{URL}}">{{PRODUCT}}</a></h3>
+      <p class="soft">{{WHO_IT_IS_FOR}}</p>
+      <p>{{HOW_IT_SOLVES_IT}}</p>
+      <p><strong>{{LACKS_LABEL}}</strong> {{WHAT_IT_LACKS}}</p>
+    </div>
+    <!-- end repeat -->
+  </div>
+</section>
+
+<!-- 3. Complaints. Keep the chart only if you counted real reviews.
+     Bar width = mentions / highest number of mentions * 85, in %.
+     Order from most to least mentioned. -->
+<section>
+  <h2>{{COMPLAINTS_TITLE}}</h2>
+  <p class="soft">{{CHART_NOTE_WITH_TOTAL_REVIEWS_READ}}</p>
+  <!-- repeat -->
+  <div class="row"><span>{{PROBLEM}}</span><div class="track" title="{{PROBLEM}}: {{MENTIONS}}"><div class="bar" style="width:{{WIDTH}}%"></div><span>{{MENTIONS}}</span></div></div>
+  <!-- end repeat -->
+  <div class="scroll"><table>
+    <tr><th>{{H_PROBLEM}}</th><th>{{H_EVIDENCE}}</th><th>{{H_DECISION}}</th></tr>
+    <!-- repeat -->
+    <tr><td>{{PROBLEM}}</td><td>“{{QUOTE}}” <a href="{{URL}}">{{SOURCE}}</a></td><td><strong>{{ATTACK_MATCH_OR_IGNORE}}.</strong> {{WHY}}</td></tr>
+    <!-- end repeat -->
+  </table></div>
+</section>
+
+<!-- 4. How to stand out -->
+<section>
+  <h2>{{STAND_OUT_TITLE}}</h2>
+  <p class="pitch">{{VALUE_PROPOSITION}}</p>
+  <ul>
+    <!-- repeat, up to three -->
+    <li>{{WAY_TO_BE_DIFFERENT}}</li>
+    <!-- end repeat -->
+  </ul>
+</section>
+
+<!-- 5. Risks and next step -->
+<section>
+  <h2>{{RISKS_TITLE}}</h2>
+  <ul>
+    <!-- repeat -->
+    <li>{{RISK}}</li>
+    <!-- end repeat -->
+  </ul>
+</section>
+<section>
+  <h2>{{NEXT_STEP_TITLE}}</h2>
+  <p class="lead">{{NEXT_STEP}}</p>
+  <p class="soft">{{LIMITS}}</p>
+</section>
+
+</main>
+</body>
+</html>
